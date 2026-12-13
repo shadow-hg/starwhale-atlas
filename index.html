@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="在五颗微型星球之间漫游。到海边等一只星鲸，在雪峰旁取景，把相片带回家。Three.js 与 WebGL 2 实时绘制。"
+    />
+    <title>Starwhale Atlas · 星鲸漫游</title>
+    <link rel="icon" href="./assets/mark-ClFgdEKo.svg" />
+    <script type="module" crossorigin src="./assets/index-BxWPdMgJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dh1r5ZD_.css">
+  </head>
+  <body>
+    <canvas
+      id="universe"
+      aria-label="拖动旋转星球，滚轮缩放，点击探索"
+    ></canvas>
+    <div id="labels"></div>
+    <button id="brand" aria-label="回到主星">
+      <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%20fill='none'%20stroke='white'%20stroke-width='3'%3e%3ccircle%20cx='25'%20cy='27'%20r='15'/%3e%3cellipse%20cx='25'%20cy='27'%20rx='25'%20ry='6'%20transform='rotate(-32%2025%2027)'/%3e%3cpath%20fill='%23ffdf95'%20stroke='none'%20d='M39%200Q40%208%2047%209Q40%2010%2039%2018Q38%2010%2031%209Q38%208%2039%200'/%3e%3c/svg%3e" alt="" />Starwhale
+    </button>
+    <div id="landmarks" hidden></div>
+    <output id="say" role="status" aria-live="polite"></output>
+    <dialog id="story" aria-labelledby="heading">
+      <article>
+        <button id="fold" aria-label="合上">×</button>
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%20fill='none'%20stroke='white'%20stroke-width='3'%3e%3ccircle%20cx='25'%20cy='27'%20r='15'/%3e%3cellipse%20cx='25'%20cy='27'%20rx='25'%20ry='6'%20transform='rotate(-32%2025%2027)'/%3e%3cpath%20fill='%23ffdf95'%20stroke='none'%20d='M39%200Q40%208%2047%209Q40%2010%2039%2018Q38%2010%2031%209Q38%208%2039%200'/%3e%3c/svg%3e" alt="" />
+        <h2 aria-live="polite" id="heading"></h2>
+        <p id="paper"></p>
+        <div id="choices"></div>
+      </article>
+    </dialog>
+    <div id="tools">
+      <button class="round" id="season" aria-label="切换光照"></button>
+      <button class="round" id="sound" aria-label="环境音" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 10v4h4l5 4V6L7 10Z" />
+          <path id="wave" d="m16 10 5 5m0-5-5 5" />
+        </svg>
+      </button>
+      <button class="round" id="full" aria-label="切换全屏">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9V5h5m6 0h5v4m0 6v4h-5m-6 0H4v-4" />
+        </svg>
+      </button>
+    </div>
+    <div id="focus">
+      <button class="round" id="prev" aria-label="上一颗星球">
+        <svg viewBox="0 0 24 24"><path d="M14.5 5 7 12l7.5 7" /></svg>
+      </button>
+      <button id="title" aria-live="polite">
+        <small id="code"></small><strong></strong><span id="subtitle"></span>
+      </button>
+      <button class="round" id="next" aria-label="下一颗星球">
+        <svg viewBox="0 0 24 24"><path d="m9.5 5 7.5 7-7.5 7" /></svg>
+      </button>
+    </div>
+    <div id="journey" role="group" aria-label="星球互动"></div>
+    <dialog id="negative" aria-label="这次旅程的相片">
+      <button>收起照片</button>
+    </dialog>
+    <div id="hint">
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="1" width="14" height="22" rx="7" />
+        <path d="M12 5v4" /></svg
+      >拖动旋转　·　滚轮缩放　·　点击探索
+    </div>
+    <button id="overview">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <ellipse
+          cx="12"
+          cy="12"
+          rx="11"
+          ry="5"
+          transform="rotate(-35 12 12)"
+        /></svg
+      >星系全景
+    </button>
+    <div id="curtain" role="status">
+      <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%20fill='none'%20stroke='white'%20stroke-width='3'%3e%3ccircle%20cx='25'%20cy='27'%20r='15'/%3e%3cellipse%20cx='25'%20cy='27'%20rx='25'%20ry='6'%20transform='rotate(-32%2025%2027)'/%3e%3cpath%20fill='%23ffdf95'%20stroke='none'%20d='M39%200Q40%208%2047%209Q40%2010%2039%2018Q38%2010%2031%209Q38%208%2039%200'/%3e%3c/svg%3e" alt="" />正在绘制星图
+      <noscript>星鲸漫游需要启用 JavaScript 和 WebGL 2。</noscript>
+    </div>
+  </body>
+</html>
