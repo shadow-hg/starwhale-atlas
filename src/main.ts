@@ -7,8 +7,14 @@ import { layoutScale } from './cosmos/view'
 import { time } from './space/light'
 import { climate } from './space/climate'
 import { homestead } from './home'
+import terms from '../LICENSE?raw'
+import notices from '../THIRD_PARTY_NOTICES.txt?raw'
 import './style.css'
 const el = (s: string) => document.querySelector<HTMLElement>(s)!
+const credits = el('#credits') as HTMLDialogElement
+el('#terms').textContent = terms
+el('#notices').textContent = notices
+el('#credit').onclick = () => credits.showModal()
 const canvas = el('canvas') as HTMLCanvasElement
 function createRenderer() {
   try {
@@ -246,7 +252,7 @@ el('#brand').onclick = el('#overview').onclick = () => {
   bodies.forEach((b) => (b.spin = b.tilt = 0))
 }
 window.onkeydown = (e) => {
-  if (home.reading || voyage.reading) return
+  if (credits.open || home.reading || voyage.reading) return
   if (e.key === 'ArrowLeft') select(selected - 1)
   if (e.key === 'ArrowRight') select(selected + 1)
   if (e.key === 'Escape') {
@@ -454,7 +460,8 @@ document.addEventListener('visibilitychange', cancelDrag)
 window.addEventListener(
   'wheel',
   (e) => {
-    if (home.reading || voyage.reading || e.ctrlKey) return resetPierScroll()
+    if (credits.open || home.reading || voyage.reading || e.ctrlKey)
+      return resetPierScroll()
     if (!e.deltaY) return
     // Only fresh forward input at the zoom stop counts. Cap each event so
     // a single large delta cannot skip straight into the pier.

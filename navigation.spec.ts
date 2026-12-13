@@ -1,4 +1,32 @@
 import { test, expect } from '@playwright/test'
+test('Attribution is one click away without leaving the selected world', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(page.locator('.tag:visible')).toHaveCount(4)
+  await page.locator('#next').click()
+  const credit = page.getByRole('button', { name: '© shadow-hg · 许可' })
+  await credit.click()
+  const panel = page.getByRole('dialog', { name: 'Starwhale Atlas · 星鲸漫游' })
+  await expect(panel).toBeVisible()
+  await expect(panel.locator('.origin')).toContainText(
+    'https://github.com/shadow-hg/starwhale-atlas',
+  )
+  await expect(panel).toContainText('仅限非商业使用')
+  await panel.getByText('使用许可 · License').click()
+  await expect(panel.locator('#terms')).toBeVisible()
+  await expect(panel.locator('#terms')).toContainText('No commercial use')
+  await panel.getByText('第三方声明 · Third-party notices').click()
+  await expect(panel.locator('#notices')).toBeVisible()
+  await expect(panel.locator('#notices')).toContainText('three.js authors')
+  await expect(panel.locator('a[href]')).toHaveCount(0)
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await expect(page.locator('strong')).toHaveText('Frostpeak')
+  await expect(credit).toBeFocused()
+})
+
 test('Planet navigation stays inside the galaxy', async ({ page, context }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))

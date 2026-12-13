@@ -2,6 +2,8 @@
 
 **[Explore the galaxy](https://shadow-hg.github.io/starwhale-atlas/)** · [Download source](https://github.com/shadow-hg/starwhale-atlas/archive/refs/heads/main.zip) · [中文](README.md)
 
+> **Noncommercial use only · Attribution required**　[Read the license](LICENSE)
+
 Wait on the pier for a whale made of starlight. Take a photograph as it passes over the lighthouse, then carry your print back to the easel by the house.
 
 [![A star whale passes the island, surrounded by four small planets](docs/atlas.jpg)](https://shadow-hg.github.io/starwhale-atlas/)
@@ -25,6 +27,19 @@ Drag to rotate, scroll or pinch to zoom, and select a planet to bring it closer.
 | ![The whale above the pier](docs/pier.jpg) | ![Cable cars over a glacial lake](docs/peaks.jpg) |
 
 The camera captures the WebGL scene. Only the most recent photo lives in memory, and reloading the tab clears it. The three controls in the top right change the lighting, sound and fullscreen mode. Reduced motion preferences pause some effects.
+
+## License and attribution
+
+Personal study, noncommercial creative work and teaching demos are welcome. Commercial use, including paid client work, business promotion and ad monetization, requires separate written permission from the rights holder.
+
+Public sites must show the credit or keep it one action away from a visible credit or About control. Credit images, videos and articles in the work or its description. You may copy the following credit.
+
+```text
+Starwhale Atlas — © 2026 shadow-hg
+https://github.com/shadow-hg/starwhale-atlas
+```
+
+Include the [full license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.txt) with source and build distributions. Mark modified versions when publishing them. The build copies both notices into the distribution folder.
 
 ## Run locally
 

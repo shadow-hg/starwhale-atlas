@@ -2,6 +2,8 @@
 
 **[进入星系](https://shadow-hg.github.io/starwhale-atlas/)**　·　[下载源码 ZIP](https://github.com/shadow-hg/starwhale-atlas/archive/refs/heads/main.zip)　·　[English](README.en.md)
 
+> **仅限非商业使用 · 必须署名**　[查看中英文许可](LICENSE)
+
 在海边的码头等一只星鲸。等它游过灯塔，按下快门，再去雪山那一侧看看。回到小屋，你刚拍的照片已经摆在画架上。
 
 [![星鲸经过海湾，四周环绕着冰川、棱镜城、纸坊和天文台。点击进入实时星系。](docs/atlas.jpg)](https://shadow-hg.github.io/starwhale-atlas/)
@@ -27,6 +29,19 @@
 右上角可以切换光照、声音和全屏。试着点一下流星、远处的亮星或红白飞船。系统开启「减少动态效果」时，部分动画会暂停。
 
 **照片只保留在当前标签页的内存中。** 快门截取的是 3D 画面，不调用设备摄像头。再次拍摄会替换上一张，刷新后清空。纸坊使用内置图案，棱镜城使用模拟信号。
+
+## 使用许可与署名
+
+欢迎用于个人学习、非商业创作和教学演示。商业产品、付费客户项目、企业推广和广告变现等用途须先取得权利人的书面授权。
+
+公开部署或展示时，请在页面上展示署名，或保留从主界面一步可达的署名入口。图片、视频和文章可以在说明中标注。以下署名可直接复制。
+
+```text
+Starwhale Atlas · 星鲸漫游 — © 2026 shadow-hg
+https://github.com/shadow-hg/starwhale-atlas
+```
+
+分发源码或构建产物时，请随附[许可全文](LICENSE)和[第三方声明](THIRD_PARTY_NOTICES.txt)。发布修改版时请标明已修改。运行 `npm run build` 会将两份文件复制到 `dist/`。
 
 ## 本地运行
 

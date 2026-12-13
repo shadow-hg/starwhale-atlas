@@ -40,7 +40,7 @@ button:hover {
   scale: 1.055;
   color: var(--gold);
 }
-#brand,
+#signature,
 #tools,
 #focus,
 #hint,
@@ -50,17 +50,38 @@ button:hover {
   display: flex;
   align-items: center;
 }
-#brand {
+#signature {
+  --mark: 46px;
+  --indent: 57px;
   top: clamp(19px, 4vh, 44px);
   left: 3%;
-  gap: 11px;
+  flex-direction: column;
+  align-items: start;
+}
+#brand {
+  position: relative;
+  padding-left: var(--indent);
   font:
-    normal 26px Georgia,
+    normal 26px/1.08 Georgia,
     serif;
   letter-spacing: 0.55px;
 }
 #brand img {
-  width: 46px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--mark);
+}
+#credit {
+  margin-left: var(--indent);
+  min-height: 24px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #d7e1ff;
+  letter-spacing: 0.04em;
+}
+#credit:is(:hover, :focus-visible) {
+  color: var(--gold);
 }
 #tools {
   right: 3%;
@@ -249,13 +270,17 @@ small:after {
   }
 }
 @media (max-width: 760px), (max-height: 560px) {
+  #signature {
+    top: 16px;
+    --mark: 35px;
+    --indent: 40px;
+  }
   #brand {
     font-size: 19px;
-    top: 16px;
-    gap: 5px;
   }
-  #brand img {
-    width: 35px;
+  #credit {
+    font-size: 11px;
+    letter-spacing: 0;
   }
   #tools {
     top: 16px;
@@ -487,6 +512,7 @@ small:after {
   padding: 8px 18px;
   backdrop-filter: blur(8px);
 }
+#credits,
 #story {
   padding: 0;
   width: min(402px, 90vw);
@@ -499,13 +525,16 @@ small:after {
     0 24px 84px #0812329c,
     inset 0 1px 2px #fff3;
 }
+#credits::backdrop,
 #story::backdrop {
   background: #04082657;
   backdrop-filter: blur(3px);
 }
+#credits article,
 #story article {
   padding: 30px clamp(18px, 5vw, 34px);
 }
+#credits[open] article,
 #story[open] article {
   animation: unfold 0.36s ease-out;
 }
@@ -519,6 +548,7 @@ small:after {
   width: 43px;
   display: block;
 }
+#credits form button,
 #fold {
   position: absolute;
   top: 14px;
@@ -528,6 +558,7 @@ small:after {
   font: 26px Georgia;
   color: var(--gold);
 }
+#credits h2,
 #story h2 {
   font:
     500 24px Georgia,
@@ -535,6 +566,35 @@ small:after {
     serif;
   margin: 16px 0 10px;
   letter-spacing: 0.05em;
+}
+#credits {
+  width: min(505px, 92vw);
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+  user-select: text;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#credits h2 {
+  line-height: 1.4;
+}
+#credits .origin {
+  color: #d7e1ff;
+}
+#credits details {
+  border-top: 1px solid #ffe3b038;
+}
+#credits summary {
+  cursor: pointer;
+  padding: 10px 0;
+  color: var(--gold);
+}
+#credits pre {
+  margin: 0 0 16px;
+  white-space: pre-wrap;
+  font:
+    13px/1.8 system-ui,
+    sans-serif;
 }
 #paper {
   user-select: text;
