@@ -9,8 +9,8 @@
     />
     <title>Starwhale Atlas · 星鲸漫游</title>
     <link rel="icon" href="./assets/mark-ClFgdEKo.svg" />
-    <script type="module" crossorigin src="./assets/index-BxWPdMgJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dh1r5ZD_.css">
+    <script type="module" crossorigin src="./assets/index-DTYDgA6Y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-OmjohdQ9.css">
   </head>
   <body>
     <canvas
@@ -18,9 +18,35 @@
       aria-label="拖动旋转星球，滚轮缩放，点击探索"
     ></canvas>
     <div id="labels"></div>
-    <button id="brand" aria-label="回到主星">
-      <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%20fill='none'%20stroke='white'%20stroke-width='3'%3e%3ccircle%20cx='25'%20cy='27'%20r='15'/%3e%3cellipse%20cx='25'%20cy='27'%20rx='25'%20ry='6'%20transform='rotate(-32%2025%2027)'/%3e%3cpath%20fill='%23ffdf95'%20stroke='none'%20d='M39%200Q40%208%2047%209Q40%2010%2039%2018Q38%2010%2031%209Q38%208%2039%200'/%3e%3c/svg%3e" alt="" />Starwhale
-    </button>
+    <div id="signature">
+      <button id="brand" aria-label="回到主星">
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%20fill='none'%20stroke='white'%20stroke-width='3'%3e%3ccircle%20cx='25'%20cy='27'%20r='15'/%3e%3cellipse%20cx='25'%20cy='27'%20rx='25'%20ry='6'%20transform='rotate(-32%2025%2027)'/%3e%3cpath%20fill='%23ffdf95'%20stroke='none'%20d='M39%200Q40%208%2047%209Q40%2010%2039%2018Q38%2010%2031%209Q38%208%2039%200'/%3e%3c/svg%3e" alt="" />Starwhale
+      </button>
+      <button id="credit" aria-haspopup="dialog" aria-controls="credits">
+        © shadow-hg · 许可
+      </button>
+    </div>
+    <dialog id="credits" aria-labelledby="work-title" closedby="any">
+      <article>
+        <form method="dialog"><button aria-label="关闭许可">×</button></form>
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%20fill='none'%20stroke='white'%20stroke-width='3'%3e%3ccircle%20cx='25'%20cy='27'%20r='15'/%3e%3cellipse%20cx='25'%20cy='27'%20rx='25'%20ry='6'%20transform='rotate(-32%2025%2027)'/%3e%3cpath%20fill='%23ffdf95'%20stroke='none'%20d='M39%200Q40%208%2047%209Q40%2010%2039%2018Q38%2010%2031%209Q38%208%2039%200'/%3e%3c/svg%3e" alt="" width="42" />
+        <h2 id="work-title">Starwhale Atlas · 星鲸漫游</h2>
+        <p class="origin">
+          © 2026 shadow-hg<br />https://github.com/shadow-hg/starwhale-atlas
+        </p>
+        <p>
+          仅限非商业使用。公开展示时，请注明项目名、原作者和原始仓库地址。分发源码或构建产物时，须随附许可全文和第三方声明。
+        </p>
+        <details>
+          <summary>使用许可 · License</summary>
+          <pre id="terms"></pre>
+        </details>
+        <details>
+          <summary>第三方声明 · Third-party notices</summary>
+          <pre id="notices"></pre>
+        </details>
+      </article>
+    </dialog>
     <div id="landmarks" hidden></div>
     <output id="say" role="status" aria-live="polite"></output>
     <dialog id="story" aria-labelledby="heading">
