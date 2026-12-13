@@ -55,8 +55,20 @@ button:hover {
   --indent: 57px;
   top: clamp(19px, 4vh, 44px);
   left: 3%;
-  flex-direction: column;
-  align-items: start;
+  display: grid;
+  column-gap: clamp(8px, 2.5vw, 16px);
+  justify-items: start;
+}
+#repository {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
+  transition:
+    background 0.22s,
+    border-color 0.22s;
+}
+#repository svg {
+  fill: white;
+  stroke: none;
 }
 #brand {
   position: relative;
@@ -346,6 +358,11 @@ small:after {
   }
 }
 @media (max-width: 360px) {
+  #signature {
+    --mark: 29px;
+    --indent: 32px;
+    column-gap: 6px;
+  }
   #focus {
     gap: 1px;
   }
@@ -577,9 +594,18 @@ small:after {
 }
 #credits h2 {
   line-height: 1.4;
+  word-break: keep-all;
 }
 #credits .origin {
   color: #d7e1ff;
+}
+#credits .origin a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+#credits .origin a:is(:hover, :focus-visible) {
+  color: var(--gold);
+  border-radius: 2px;
 }
 #credits details {
   border-top: 1px solid #ffe3b038;

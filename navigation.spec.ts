@@ -1,4 +1,36 @@
 import { test, expect } from '@playwright/test'
+
+const repository = 'https://github.com/shadow-hg/starwhale-atlas'
+
+test('Only the two explicit source links open GitHub in a separate tab', async ({
+  page,
+  context,
+}) => {
+  // Exercise native navigation without depending on GitHub availability.
+  await context.route(repository, (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Source</title>' }),
+  )
+  await page.goto('/')
+  await expect(page.locator('.tag:visible')).toHaveCount(4)
+  await page.locator('#next').click()
+  await expect(page.locator('strong')).toHaveText('Frostpeak')
+  for (const selector of ['#repository', '#credits .origin a']) {
+    if (selector !== '#repository') await page.locator('#credit').click()
+    const link = page.locator(selector)
+    await expect(link).toHaveAttribute('href', repository)
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    const [tab] = await Promise.all([page.waitForEvent('popup'), link.click()])
+    await expect(tab).toHaveURL(repository)
+    expect(
+      await tab.evaluate(() => window.opener === null && !document.referrer),
+    ).toBe(true)
+    await tab.close()
+    await expect(page.locator('strong')).toHaveText('Frostpeak')
+  }
+  await expect(page.locator('#credits')).toBeVisible()
+})
+
 test('Attribution is one click away without leaving the selected world', async ({
   page,
 }) => {
@@ -7,11 +39,11 @@ test('Attribution is one click away without leaving the selected world', async (
   await page.locator('#next').click()
   const credit = page.getByRole('button', { name: '© shadow-hg · 许可' })
   await credit.click()
-  const panel = page.getByRole('dialog', { name: 'Starwhale Atlas · 星鲸漫游' })
+  const panel = page.getByRole('dialog', {
+    name: 'Starwhale Atlas · 星鲸漫游',
+  })
   await expect(panel).toBeVisible()
-  await expect(panel.locator('.origin')).toContainText(
-    'https://github.com/shadow-hg/starwhale-atlas',
-  )
+  await expect(panel.locator('.origin a')).toHaveText(repository)
   await expect(panel).toContainText('仅限非商业使用')
   await panel.getByText('使用许可 · License').click()
   await expect(panel.locator('#terms')).toBeVisible()
@@ -19,7 +51,6 @@ test('Attribution is one click away without leaving the selected world', async (
   await panel.getByText('第三方声明 · Third-party notices').click()
   await expect(panel.locator('#notices')).toBeVisible()
   await expect(panel.locator('#notices')).toContainText('three.js authors')
-  await expect(panel.locator('a[href]')).toHaveCount(0)
   await page.keyboard.press('ArrowRight')
   await page.keyboard.press('Escape')
   await expect(panel).toBeHidden()
@@ -86,7 +117,9 @@ test.describe('Compact navigation', () => {
     for (let i = 0; i < 5; i++) {
       const ok = await page.evaluate(() => {
         const bounds = Array.from(
-          document.querySelectorAll('.tag,#title,#next,#prev,#overview'),
+          document.querySelectorAll(
+            '.tag,#title,#next,#prev,#overview,#signature,#tools',
+          ),
         )
           .map((tag) => tag.getBoundingClientRect())
           .filter((b) => b.width > 0)
@@ -795,7 +828,11 @@ test('Postcards and title actions are local, with no new tabs or off-site reques
     if (name === 'Frostpeak') await page.keyboard.press('Escape')
     await page.locator('#brand').click()
   }
-  await expect(page.locator('a[href]')).toHaveCount(0)
+  expect(
+    await page
+      .locator('a[href]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+  ).toEqual([repository, repository])
   expect(page.url()).toBe(baseURL + '/')
   expect(popups).toEqual([])
   expect(outside).toEqual([])

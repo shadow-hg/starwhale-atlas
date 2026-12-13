@@ -26,7 +26,7 @@ Drag to rotate, scroll or pinch to zoom, and select a planet to bring it closer.
 | --- | --- |
 | ![The whale above the pier](docs/pier.jpg) | ![Cable cars over a glacial lake](docs/peaks.jpg) |
 
-The camera captures the WebGL scene. Only the most recent photo lives in memory, and reloading the tab clears it. The three controls in the top right change the lighting, sound and fullscreen mode. Reduced motion preferences pause some effects.
+The camera captures the WebGL scene. Only the most recent photo lives in memory, and reloading the tab clears it. The GitHub icon at the top left opens the source repository in a new tab. The three controls in the top right change the lighting, sound and fullscreen mode. Reduced motion preferences pause some effects.
 
 ## License and attribution
 
